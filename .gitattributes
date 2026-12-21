@@ -1,0 +1,5 @@
+# Preserve original LF and CRLF bytes so both verification manifests work on every OS.
+* -text
+*.zip binary
+*.mp4 binary
+*.pdf binary
