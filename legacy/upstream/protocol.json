@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "world_seed": 7291,
+  "splits": {
+    "train": 24,
+    "tune": 8,
+    "adapt": 16,
+    "test": 24,
+    "delayed": 24
+  },
+  "training_seeds": [
+    13,
+    29,
+    47,
+    61,
+    83
+  ],
+  "damage_dev": [
+    111,
+    222
+  ],
+  "damage_test": [
+    401,
+    409,
+    419,
+    421,
+    431
+  ],
+  "train": {
+    "hidden": 16,
+    "batch": 64,
+    "rounds": 8,
+    "updates_per_round": 16,
+    "lr": 0.012,
+    "rollouts_per_round": 48,
+    "warmup_rounds": 2,
+    "target_fraction": 0.5
+  },
+  "modes": [
+    "clean",
+    "detour",
+    "miss"
+  ],
+  "arms": [
+    "demo",
+    "uniform",
+    "targeted"
+  ],
+  "teachers": [
+    "history",
+    "privileged"
+  ],
+  "mask": {
+    "source": "history.uniform",
+    "damage_count": 85,
+    "prune_count": 32,
+    "updates": 40,
+    "lr": 0.025
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 9301,
+    "unit": "paired layout within family, average across aligned training seeds and damage draws first, equal family weights, percentile 95%"
+  },
+  "thresholds": {
+    "payload_bytes": 6144,
+    "max_clean_drop": 0.02,
+    "minimum_gain": 0.05,
+    "lower_ci_strictly_above": 0,
+    "logit_abs": 0.0001,
+    "memory": "latch vs rule clean forced both, plus clean rollout individual; latch perfect, reactive <= 50% forced and zero both. Neural evidence separate: recurrent vs reset AND separately trained reactive on clean completion.",
+    "correction": "history targeted minus uniform detour success, both families pooled. Privileged secondary. Clean noninferiority by point estimate.",
+    "mask": "learned minus each of random and damaged on detour, retain intact clean within 2 pp and meet payload cap. Also report absolute bytes vs original.",
+    "promotion": "no promotion unless above gates, strictly beats latch on clean or detour with no material regression, no extra bytes vs intact, and native/browser parity."
+  },
+  "exposure": "rounds 0-1 clean expert. Subsequent rounds each train layout both cues, 12 clean pairs, 8 y2 one-cell shove pairs, 4 cue omission pairs, rotating. Target recoverable = off-axis, incorrect greedy action and shortest remaining solution within horizon. Uniform over labelled steps within exposure, targeted replaces up to half draws within each stratum with recoverable steps. With replacement. Locked shove y12 two cells. Miss diagnostic only.",
+  "adaptation": "Each damage pattern observed at adaptation, optimize independently on adapt layouts only, clean and train_push expert traces. Damage draws held out from development. Top-k straight-through mask scores on surviving nonbias weights. Fine-tune surviving real weights then requantize.",
+  "order": "Audit main pairs before delayed. Memory trained on clean only. Correction arms share warm start. Mask stage uses fixed history uniform source regardless of outcomes. No tuning on locked families."
+}

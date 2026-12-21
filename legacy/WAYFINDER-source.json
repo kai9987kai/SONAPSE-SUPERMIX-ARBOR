@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/kai9987kai/SONAPSE-SUPERMIX-WAYFINDER",
+  "commit": "9799fb2563106ff5ede52ff033dc218daedb95e6",
+  "source": "https://github.com/kai9987kai/SONAPSE-SUPERMIX-WAYFINDER/tree/9799fb2563106ff5ede52ff033dc218daedb95e6",
+  "license": "MIT, Copyright (c) 2026 Kai Piper, see upstream/LICENSE",
+  "scope": "Unmodified environment, protocol, smoke fixture and licence only. New controllers are independent experiments. Original training, promotion and runtime protocols do not apply to those comparisons.",
+  "files": [
+    {
+      "path": "upstream/world.py",
+      "git_blob_sha1": "95bc2c0dc2b23852539a3c52e73907cb904712f5",
+      "sha256": "f304a494a26bfbf531c815fba608d38fc46e670408e3f427f1d08e469ba85add"
+    },
+    {
+      "path": "upstream/LICENSE",
+      "git_blob_sha1": "1f579f6902becc180a06cb94e6421796e9c78e79",
+      "sha256": "3cd6fa33e587d501532fb3675e2e1cdcd1b869b3e86df287ff440dd0af341562"
+    },
+    {
+      "path": "upstream/protocol.json",
+      "git_blob_sha1": "bd42822107f1e258686b0ee7894620873b84ae21",
+      "sha256": "bf02ad8ac1a2268608ff0a14849615ff76ef13c2b22e2998b7ae9d57ddaf276e"
+    },
+    {
+      "path": "upstream/fixture.json",
+      "git_blob_sha1": "9d248c12add7e5cb8c13477c3521db1bf41b3cbc",
+      "sha256": "fd7b27835fe9d960a45812cbfee161957bdf3a6c31c124f58e93292fc0f43c2c"
+    }
+  ]
+}

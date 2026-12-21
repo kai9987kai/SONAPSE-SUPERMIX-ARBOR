@@ -1,0 +1,54 @@
+{
+  "layout": {
+    "pair": "fixture",
+    "split": "known",
+    "side": 1,
+    "widths": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ]
+  },
+  "expected": {
+    "pair": "fixture",
+    "family": "known",
+    "cue": -1,
+    "mode": "detour",
+    "outcome": "success",
+    "steps": 18,
+    "injected": true,
+    "recovery": 2,
+    "actions": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  }
+}

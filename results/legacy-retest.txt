@@ -1,0 +1,107 @@
+SHA256SUMS passed
+96 train trajectories, 1584 observations, 21 features, 63 coefficients
+PASS 1  All source rows, layer IDs and node labels survive compilation in order
+PASS 2  Shuffle changes origins and preserves both degrees per site per layer
+PASS 3  Invalid routes, illegal configurations and non-finite signals fail explicitly
+PASS 4  Signed packet saturation, scalar slots and quantisation precision
+PASS 5  One-tick peer inbox excludes self, stale and future packets and distinguishes zero from silence
+PASS 6  Synchronous update is independent of the order in which cells advance
+PASS 7  A cue reaches a blind actuator at t+1 only, with no peer vote in the readout
+PASS 8  All cue masks for 1–3 cells on a synthetic sequence, plus muted peer control
+PASS 9  Graph cut leaves activated receptors but blocks all currents and sensory readout
+PASS 10  Memory, surprise and plain ablation operate independently
+PASS 11  New network isolation, full reset, exact replay and per-step reset ablation
+PASS 12  Finite, bounded states and independent compartments during 512 synthetic ticks
+12 architecture checks passed
+PASS desktop startup, 279 sites, 5,863 routes and three canvases
+PASS step, restart, play, speed change, pause, shove, recovery, scrub and stop
+PASS narrow redraw, capped pixel ratio, site selection, hit testing and link isolation
+PASS 1–3 cells, six variants, modes, layout, relay demo and prefix-only trace export
+PASS tab visibility, data tables, 49 CSV rows and full topology export
+{"draws":165,"curves":304876,"downloads":3,"scope":"Node logic and canvas spies only"}
+PASS: 96 geometry groups, clean/miss/both pushes, paired forks, three rules and fixed replay. No training.
+{
+  "verified_files": 6,
+  "nodes": 279,
+  "total_rows": 5863,
+  "distinct_ordered_pairs": 4577,
+  "ordered_pairs_by_layer_count": {
+    "1": 3397,
+    "2": 1074,
+    "3": 106
+  },
+  "all_nodes_in_both_columns": true,
+  "strongly_connected_as_ordered": true,
+  "layers": {
+    "ElectrJ": {
+      "rows": 1031,
+      "rows_with_reciprocal_including_self": 1031,
+      "unique_unordered_pairs_including_self": 517,
+      "self_loops": [
+        "RIBL",
+        "RIBR",
+        "VA08"
+      ]
+    },
+    "MonoSyn": {
+      "rows": 1639,
+      "rows_with_reciprocal_including_self": 1502,
+      "unique_unordered_pairs_including_self": 888,
+      "self_loops": []
+    },
+    "PolySyn": {
+      "rows": 3193,
+      "rows_with_reciprocal_including_self": 2980,
+      "unique_unordered_pairs_including_self": 1703,
+      "self_loops": []
+    }
+  }
+}
+96 train trajectories, 1584 observations, 21 features, 63 coefficients
+weights.json SHA-256 87859d00157e4107a9951e1174a67f2b333718a81e537b1e9b30cd714111b4c0
+rule               clean        48/96  both cues  0/48
+rule               detour       48/96  both cues  0/48
+rule               miss         48/96  both cues  0/48
+latch              clean        96/96  both cues 48/48
+latch              detour       96/96  both cues 48/48
+latch              miss         48/96  both cues  0/48
+single             clean        96/96  both cues 48/48
+single             detour       96/96  both cues 48/48
+single             miss         48/96  both cues  0/48
+duo                clean        96/96  both cues 48/48
+duo                detour       96/96  both cues 48/48
+duo                miss         48/96  both cues  0/48
+trio               clean        96/96  both cues 48/48
+trio               detour       96/96  both cues 48/48
+trio               miss         48/96  both cues  0/48
+reset              clean        48/96  both cues  0/48
+reset              detour       48/96  both cues  0/48
+reset              miss         48/96  both cues  0/48
+cut                clean         0/96  both cues  0/48
+cut                detour        0/96  both cues  0/48
+cut                miss          0/96  both cues  0/48
+scalar             clean        96/96  both cues 48/48
+scalar             detour       96/96  both cues 48/48
+scalar             miss         48/96  both cues  0/48
+plain              clean        48/96  both cues  0/48
+plain              detour       48/96  both cues  0/48
+plain              miss         48/96  both cues  0/48
+shuffle            clean        96/96  both cues 48/48
+shuffle            detour       96/96  both cues 48/48
+shuffle            miss         48/96  both cues  0/48
+blind              detour       48/96  both cues  0/48
+trio_blind         detour       96/96  both cues 48/48
+trio_blind_mute    detour       48/96  both cues  0/48
+trio_blind_scalar  detour       96/96  both cues 48/48
+trio_mute          detour       96/96  both cues 48/48
+mask2              detour       96/96  both cues 48/48
+mask3              detour       96/96  both cues 48/48
+mask4              detour       96/96  both cues 48/48
+mask5              detour       96/96  both cues 48/48
+mask6              detour       96/96  both cues 48/48
+mask7              detour       48/96  both cues  0/48
+benchmark.json  SHA-256 286bab7088f10f01527e6f913143625fb50ec430b2860a65dae201c0636af369
+latch relay 720 / 768
+PASS fresh Python WAYFINDER replay and all relay controls
+PASS JS mirror parity {'episodes': 3360, 'steps': 69600, 'baseline_world_replays': 576, 'discrepancies': 0}
+PASS kit verification

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>ARBOR-1 · SONAPSE × SUPERMIX</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d31;--paper:#f4f5f0;--dim:#526768;--line:#d8e0da;--mint:#116e64;--orange:#b64e2b;--mono:ui-monospace,'SFMono-Regular',Consolas,'Liberation Mono',monospace;--card:#fff}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}
+body,button,select,input{font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #cdd8d0;background:#fff;border-radius:8px;padding:9px 13px;min-height:41px;font-weight:560;font-size:14px;transition:background .14s}
+button:hover,select:hover{background:#e8efea}button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #c47126;outline-offset:3px}
+button,select,label{touch-action:manipulation}
+input{accent-color:var(--mint)}input[type=checkbox]{width:17px;height:17px;margin:0}
+h1,h2,h3,p{margin:0} h1,h2,h3{letter-spacing:-.034em;line-height:1.2}
+h1{font-size:clamp(29px,3vw,43px);font-weight:610}h2{font-size:23px;font-weight:620}h3{font-size:18px}
+a{color:var(--mint);text-underline-offset:3px}p{color:var(--dim);line-height:1.6}
+button.primary,.group button.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.primary:hover{background:#194b4f}strong,b{font-weight:650}
+main,.header,footer{width:min(1450px,94%);margin:auto}
+header{border-bottom:1px solid var(--line);background:#fbfcf9}
+.header,.brand,nav,.row,.group,.controls,.inspect,.kv,.playback,.toggles,.tag,.aux,.chips{display:flex;align-items:center}
+.header{height:74px;justify-content:space-between;gap:14px}.brand{gap:12px}
+.logo{width:42px;height:42px;flex:none}.brand strong{display:block;font-size:22px;line-height:1.05;letter-spacing:-.045em}
+.small,.field>span,.cap,.tag,th,.eyebrow,.smallbright{font:600 11px/1.5 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--dim)}
+.brand .small{font-size:10px;letter-spacing:.08em}.eyebrow{color:var(--mint)}
+nav{gap:5px}nav button{border-color:transparent;background:none;color:var(--dim);padding:9px 16px}
+nav button.active{background:#dfece4;color:#104940}.aux{gap:15px}.tag{gap:8px;letter-spacing:.05em}
+.tag:before{content:'';border-radius:100%;width:8px;height:8px;background:#308671}
+.intro{justify-content:space-between;gap:16px;align-items:flex-end;padding:29px 0 23px}
+.intro p{margin-top:7px;max-width:780px}.eyebrow{margin-bottom:6px}
+.group{gap:3px;border-radius:9px;background:#e9ede7;padding:4px}
+.group button{background:transparent;border:0;font-size:14px;min-width:46px;min-height:35px;padding:6px 13px}
+.controls,.card,.playback{background:var(--card);border:1px solid var(--line);border-radius:15px}
+.controls{gap:15px;flex-wrap:wrap;padding:15px 18px;margin-bottom:16px}
+.field{display:grid;gap:5px;flex:1;min-width:116px}.field>span,.cap,th{font-weight:600}
+select{max-width:100%;width:100%;min-width:0;padding:8px 25px 8px 10px}
+.field.wide{flex:1.3;min-width:144px}
+.toggles{gap:15px;align-self:end;min-height:42px;flex-wrap:wrap}
+.toggles label,.check{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+.stage{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(290px,1fr);gap:16px}
+.schematic{min-width:0;color:#f0fbf8;overflow:hidden;display:flex;flex-direction:column;background:#102b33;border-radius:16px;position:relative}
+.schematic:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 52%,#16414b,transparent 65%),radial-gradient(#aac8da20 .8px,transparent .95px);background-size:auto,17px 17px;pointer-events:none}
+.schematic>*{position:relative}.schematic .row,.world .row,.row.between{justify-content:space-between;gap:8px}
+.schematic .row{padding:16px 20px 0}.schematic h2{font-size:20px;font-weight:520}
+.schematic .small,.smallbright{font-size:11px;color:#b0cbcd}.schematic select,.schematic button{color:#e8f8f7;border:1px solid #477078;background:#153943;min-height:34px;font-size:13px;padding:6px 10px;width:auto}
+.schematic button.active,.schematic button:hover{color:#102c33;background:#a1eed9}
+.chips{gap:6px;flex-wrap:wrap}.map{display:block;width:100%;height:clamp(310px,26vw,410px);margin:auto;cursor:crosshair}
+.inspect{min-height:60px;border-top:1px solid #34515a;background:#0f272f9e;justify-content:space-between;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.inspect span{font-size:13px;color:#c5dfdf}.inspect b{color:#d3f3e8;font-family:var(--mono)}
+.inspect select{max-width:130px}
+.card{padding:21px;min-width:0}
+.world{display:flex;flex-direction:column;gap:12px}
+.world h2{font-size:21px}.status{font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;background:#e5f2ed;color:#17634f;border-radius:20px;padding:6px 10px}
+.status.bad{color:#8f3c21;background:#fce9df}
+#track{display:block;width:100%;height:206px;flex:1;min-height:195px;background:#f4f7f3;border-radius:10px}
+.kv{gap:16px;justify-content:space-between;padding:0 4px}.kv b{display:block;font:600 16px/1.6 var(--mono)}
+.guide{font-size:14px;color:#405f60;min-height:44px}
+.playback{gap:9px;margin-top:15px;padding:14px 17px;flex-wrap:wrap}
+.playback input{flex:1;min-width:90px;cursor:pointer;margin:0 10px}.playback .primary{min-width:96px}
+.playback output{font:600 13px var(--mono)}.playback select{width:auto}
+.telemetry{display:grid;grid-template-columns:1.24fr 1fr 1fr;gap:15px;margin-top:16px}
+.telemetry h3{margin-bottom:14px}.telemetry p,.notes{font-size:13px;margin-top:10px}
+.meter{display:grid;grid-template-columns:82px 1fr 55px;align-items:center;gap:9px;font:13px/1.8 var(--mono)}
+.rail{position:relative;height:7px;border-radius:7px;overflow:hidden;background:linear-gradient(90deg,#e9eeea 49.5%,#abb9b6 49.5% 50.5%,#e9eeea 50.5%)}
+.rail span{display:block;position:absolute;height:100%;border-radius:5px;background:#208172}
+.meter em{text-align:right;font-style:normal}.muted{color:var(--dim)}
+#trace{width:100%;height:105px;display:block}
+#legend{font:12px var(--mono);display:flex;gap:12px;flex-wrap:wrap}
+footer{margin-top:30px;padding:18px 0 35px;border-top:1px solid var(--line);font-size:12px;color:var(--dim)}
+footer summary,details summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 var(--mono);max-height:360px;overflow:auto}
+[hidden]{display:none!important}
+.reading{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin:6px 0 18px}
+.reading .card,.card.text{padding:clamp(20px,2.2vw,36px)}
+.reading p,.text p{margin:12px 0 16px;max-width:84ch}.reading h3{margin-top:20px}
+.call{background:#e3efe8;border-left:3px solid var(--mint);padding:16px 20px;border-radius:0 10px 10px 0;color:#134c43;margin-top:16px}
+table{border-collapse:collapse;width:100%;margin-top:16px;text-align:left;font-size:14px}
+td,th{padding:11px 8px;border-bottom:1px solid var(--line)}td:first-child{font-weight:550}td{vertical-align:top}
+.table{overflow-x:auto}.stat{font:600 13px var(--mono);white-space:nowrap}.good{color:var(--mint)}.warn{color:#a34422}
+#evidence .card{margin-bottom:16px}.list{display:grid;gap:12px}.list b{margin-right:4px}
+@media(max-width:1080px){.tag{display:none}.stage{grid-template-columns:minmax(0,1.9fr) minmax(270px,1fr)}.toggles{gap:12px}.controls{gap:11px}.meter{grid-template-columns:72px 1fr 46px;font-size:12px}.inspect{gap:7px}.field{min-width:103px}.telemetry .card{padding:16px}}
+@media(max-width:870px){.stage,.reading{grid-template-columns:1fr}.map{height:41vw}.telemetry{grid-template-columns:1fr 1fr}.telemetry .card:first-child{grid-column:1/-1}.world{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:auto 1fr auto}.world .row{grid-column:1/-1}#track{grid-row:2/4;height:175px;min-height:0}.kv{flex-wrap:wrap}.header{height:auto;flex-wrap:wrap;padding:12px 0}nav{order:3;flex-basis:100%;justify-content:center}nav button{flex:1}.intro{align-items:start;flex-direction:column}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.toggles{grid-column:1/-1}.field.wide{min-width:0}.playback input{order:6;flex-basis:90%}}
+@media(max-width:560px){main,.header,footer{width:94%}.brand strong{font-size:20px}.logo{width:35px;height:35px}.header{gap:9px}.aux button{padding:6px 9px;font-size:13px}nav button{padding:8px 5px;font-size:13px}.intro{padding:18px 4px 15px;gap:11px}.intro p{font-size:14px}.controls{padding:12px;gap:10px}.toggles{justify-content:space-between;min-height:28px}.toggles label{font-size:13px}.schematic .row{padding:14px 12px 0;flex-wrap:wrap}.schematic h2{font-size:18px}.schematic .row .small{font-size:10px}.map{height:108vw;min-height:375px;max-height:470px}.inspect{padding:12px}.inspect span{font-size:12px}.card{padding:15px}.world{gap:8px}.kv b{font-size:14px}.kv{gap:6px}.guide{font-size:13px}.telemetry{grid-template-columns:1fr}.playback{padding:11px;gap:6px}.playback button,.playback select{padding:8px;font-size:13px;min-height:38px}.playback .primary{min-width:72px}.playback output{font-size:12px;margin-left:auto}.playback select{order:7;max-width:27%}.playback input{flex-basis:58%}.group{width:100%}.group button{flex:1;white-space:nowrap}.small,.field>span,.cap,th{font-size:10px}td,th{padding:9px 5px}.row.between{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="header">
+<div class="brand"><svg class="logo" viewBox="0 0 50 50" aria-hidden="true"><rect width="50" height="50" rx="14" fill="#12363c"/><g fill="none" stroke="#a5ebce" stroke-width="2" stroke-linecap="round"><path d="M25 39V17m0 13L12 19m13 15 13-13M25 25l7-8m-7 4-6-7M12 19v-6m0 6 5 1M38 21v-6m0 6-5 1"/></g><circle cx="25" cy="11" r="3" fill="#f6ba7b"/><circle cx="25" cy="39" r="3" fill="#a5ebce"/></svg><div><strong>ARBOR-1</strong><span class="small">Sonapse × Supermix</span></div></div>
+<nav aria-label="Sections"><button class="active" data-tab="lab">Live lab</button><button data-tab="design">Architecture</button><button data-tab="evidence">Test results</button></nav>
+<div class="aux"><span class="tag">Offline · CPU</span><button id="export">Export trace ↓</button></div>
+</div></header>
+<main>
+<section id="lab">
+<div class="row intro"><div><h1>A connectome inside one neuron</h1><p>Watch a cue travel through the dendrites. Run a single cell or let its neighbours help it remember the turn.</p></div>
+<div class="group" aria-label="Neuron count"><button data-n="1" class="active">1 cell</button><button data-n="2">2 cells</button><button data-n="3">3 cells</button></div></div>
+<div class="controls">
+<label class="field wide"><span>World</span><select id="mode"><option value="detour">Side shove</option><option value="clean">Clean corridor</option><option value="miss">Missing cue</option></select></label>
+<label class="field"><span>Layout</span><select id="layout"></select></label>
+<label class="field"><span>Entry cue</span><select id="cue"><option value="1">Right →</option><option value="-1">Left ←</option></select></label>
+<label class="field wide"><span>Cell design</span><select id="variant"><option value="full">Full model</option><option value="reset">Reset each tick</option><option value="cut">Cut all routes</option><option value="shuffle">Shuffle routes</option><option value="scalar">Scalar packets</option><option value="plain">No grafts</option></select></label>
+<div class="toggles"><label><input type="checkbox" id="blind">Block A’s cue</label><label><input type="checkbox" id="mute">Mute peers</label></div>
+</div>
+<div class="stage">
+<div class="schematic">
+<div class="row"><div><div class="small" id="networkSize"></div><h2 id="cellTitle">Cell A · internal wiring</h2></div><div class="chips" id="cells"></div></div>
+<canvas id="map" class="map" aria-label="Dendritic routes and soma activity. Use the node selector below to inspect a site."></canvas>
+<div class="inspect"><div class="chips"><label for="node" class="smallbright">Site</label><select id="node"></select></div><span id="siteInfo"></span><button id="focus">Isolate links</button></div>
+</div>
+<div class="card world">
+<div class="row"><h2>WAYFINDER</h2><span id="status" class="status" aria-live="polite">Ready</span></div>
+<canvas id="track" aria-label="Corridor map and agent position"></canvas>
+<div class="kv"><div><span class="cap">Row</span><b id="pos"></b></div><div><span class="cap">Offset</span><b id="offset"></b></div><div><span class="cap">Last move</span><b id="move"></b></div></div>
+<div id="guide" class="guide" aria-live="polite"></div>
+</div>
+</div>
+<div class="playback"><button class="primary" id="play">▶ Run</button><button id="next">Step →</button><button id="restart">Restart</button><input id="scrub" aria-label="Decision step" type="range" min="0" value="0"><output id="time"></output><select id="speed" aria-label="Playback speed"><option value="590">1×</option><option value="215">3×</option><option value="80">8×</option></select></div>
+<div class="telemetry">
+<div class="card"><h3>Cue memory over time</h3><canvas id="trace" aria-label="Mean cue recall in each cell across decisions"></canvas><div id="legend"></div><p>Try three cells, block A’s cue, then compare with muted peers. Only A controls the turn.</p></div>
+<div class="card"><h3 id="somaTitle"></h3><div id="soma"></div><p>Signed activity for the cue channel in each soma.</p></div>
+<div class="card"><h3>Cell A · terminal scores</h3><div id="scores"></div><div id="peer"></div><p>Highest score selects the action. Scores are unnormalised.</p></div>
+</div>
+</section>
+<section id="design" hidden>
+<div class="row intro"><div><div class="eyebrow">Model anatomy · Rate dynamics</div><h1>Where the computation happens</h1><p>One cell owns its wiring, memory and action readout. A group sends one-tick-delayed messages between these same cells.</p></div><button id="demo" class="primary">Try the relay →</button></div>
+<div class="reading"><div class="card"><h2>From observation to action</h2>
+<h3>01 &nbsp; Receptors and dendrites</h3><p>Five WAYFINDER inputs provide the cue, fork flag, lateral offset, lane width and a constant gain. The 279 sites cycle through proximal, distal, apical and basal roles. Two synchronous passes send signals along all 5,863 records. Four local pools read only currents that actually traversed a route.</p>
+<h3>02 &nbsp; Local memory</h3><p>Each pool holds a 4 × 4 fast-weight matrix. Active receptors write a prediction error. Quiet ones let the trace decay. Sign changes in an eight-bit activity mask raise the learning rate. Two slow regulators track activity and surprise in each pool.</p>
+<h3>03 &nbsp; Six coupled somas</h3><p>Fast, slow, context, predictive, integrator and burst states carry four values each. Fast and slow paths exchange old states. A predictor relaxes twice, and disagreement reduces its influence on the integrator.</p>
+<h3>04 &nbsp; Three output paths</h3><p>Each axon has an initiation stage, four serial segments, a delay tap and a receiving branch. Three terminal scores come from 21 features and 63 fitted coefficients. Each cell also releases a context packet. A group delivers those packets to peers on the following tick.</p></div>
+<div class="card"><h2>What is inside a packet?</h2><p>Four signed amplitudes carry the task signals. Two more carry real and imaginary oscillator components for phase-sensitive gain. Each lane uses signed 8-bit quantisation. The same numerical format works within a cell and between cells.</p><p>Peer source and time are separate metadata. Muting a link removes delivery. Valid packets may carry zero values. Scalar mode cycles through a single active amplitude and omits phase, using the same storage for comparison.</p>
+<h3>Why the peer gain matters</h3><p>Sending every channel back at full gain made old position readings circulate after a shove. The revised receiver scales sustained cue information by 0.34 and transient telemetry by 0.018, then lets the dendrites integrate the result.</p>
+<div class="call"><b>What “one neuron” means here</b><br>One stateful software unit with an internal network. It performs 11,726 route visits per decision. This is an engineering abstraction of a neuron, with no claim of biological equivalence.</div>
+<h3>Interpreting the diagram</h3><p>Each dot represents a labelled dataset site. The layout groups receptors by assigned role. It does not show anatomical coordinates. Select a dot to inspect connected routes and its cue amplitude. Brightness reflects current activity. The three outgoing lines show axon segments.</p></div></div>
+</section>
+<section id="evidence" hidden>
+<div class="row intro"><div><div class="eyebrow">Held-out observations · Python WAYFINDER</div><h1>What the tests established</h1><p>24 standard layouts and 24 longer layouts. Each ran with both directions. The readout was trained once on 24 separate training layouts and frozen for every comparison.</p></div><button id="csv">Export results ↓</button></div>
+<div class="reading"><div class="card"><h2>Successful episodes</h2><div class="table" id="scoresTable"></div><p>Each number counts wins out of 96. With the entry cue removed, opposite answers produce identical observations. Only one member of each pair can be correct.</p></div>
+<div class="card"><h2>Can neighbours rescue A?</h2><div id="stressTable" class="table"></div><p>All runs here include a shove. A is the only actuator and its cue is blocked. B and C see the original observation. Muting links removes the rescue.</p><div class="call" id="masknote"></div></div></div>
+<div class="card text"><h2>Limits of the result</h2><p>Resetting state breaks memory. Cutting every route also disconnects the inputs and causes timeouts. One degree-preserving shuffle and the scalar channel matched the full design. The task therefore gives no evidence that this specific wiring, the six-lane packet or every graft is necessary. A one-bit latch also solves it.</p><p>These are independent experiments with the upstream world. They do not run the full WAYFINDER promotion protocol. The live lab reuses the tested controller with a JavaScript mirror of that world. Other combinations explored in the lab are outside the recorded comparison.</p><p class="notes" id="pin"></p></div>
+</section></main>
+<footer>
+<div>Topology from the <b>CoMuNeLab C. elegans Multiplex Connectome</b> via SONAPSE-ONEIRIS · ODbL 1.0 and DbCL 1.0. WAYFINDER © 2026 Kai Piper · MIT.</div>
+<details><summary>Data, attribution, licences and sources</summary><p>This includes the full selected 279-site dataset, a subset of the animal’s nervous system. Each row is traversed in file order as a computational route. Source descriptions call it undirected. No physiological direction is inferred.</p><p><a href="https://github.com/CoMuNeLab/C-elegans-Multiplex-Connectome">CoMuNeLab</a> · <a href="https://github.com/kai9987kai/SONAPSE-ONEIRIS/tree/c56db8fe2608a09ee3699bb5efa363a37af41dfa/datasets/celegans">ONEIRIS</a> · <a href="https://github.com/kai9987kai/SONAPSE-SUPERMIX-WAYFINDER/tree/9799fb2563106ff5ede52ff033dc218daedb95e6">WAYFINDER</a></p><button id="db">Save adapted database ↓</button><pre id="credits"></pre></details>
+</footer>
+<script>
+(() => {
+"use strict";
+const ARBOR_WEIGHTS=@@WEIGHTS@@, graph=@@GRAPH@@, bench=@@BENCH@@, notices=@@NOTICES@@;
+@@ENGINE@@
+@@WORLD@@
+@@LAB@@
+})();
+</script></body></html>

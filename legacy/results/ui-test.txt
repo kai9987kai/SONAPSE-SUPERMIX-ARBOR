@@ -1,0 +1,6 @@
+PASS desktop startup, 279 sites, 5,863 routes and three canvases
+PASS step, restart, play, speed change, pause, shove, recovery, scrub and stop
+PASS narrow redraw, capped pixel ratio, site selection, hit testing and link isolation
+PASS 1–3 cells, six variants, modes, layout, relay demo and prefix-only trace export
+PASS tab visibility, data tables, 49 CSV rows and full topology export
+{"draws":165,"curves":304876,"downloads":3,"scope":"Node logic and canvas spies only"}

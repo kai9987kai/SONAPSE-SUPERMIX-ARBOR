@@ -1,0 +1,37 @@
+{
+  "verified_files": 6,
+  "nodes": 279,
+  "total_rows": 5863,
+  "distinct_ordered_pairs": 4577,
+  "ordered_pairs_by_layer_count": {
+    "1": 3397,
+    "2": 1074,
+    "3": 106
+  },
+  "all_nodes_in_both_columns": true,
+  "strongly_connected_as_ordered": true,
+  "layers": {
+    "ElectrJ": {
+      "rows": 1031,
+      "rows_with_reciprocal_including_self": 1031,
+      "unique_unordered_pairs_including_self": 517,
+      "self_loops": [
+        "RIBL",
+        "RIBR",
+        "VA08"
+      ]
+    },
+    "MonoSyn": {
+      "rows": 1639,
+      "rows_with_reciprocal_including_self": 1502,
+      "unique_unordered_pairs_including_self": 888,
+      "self_loops": []
+    },
+    "PolySyn": {
+      "rows": 3193,
+      "rows_with_reciprocal_including_self": 2980,
+      "unique_unordered_pairs_including_self": 1703,
+      "self_loops": []
+    }
+  }
+}

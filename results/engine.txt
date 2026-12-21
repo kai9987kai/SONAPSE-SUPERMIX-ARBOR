@@ -1,0 +1,11 @@
+PASS 1 Separate sessions have reproducible dynamics and private state
+PASS 2 Controller cannot see seed, course or answer via options or observations
+PASS 3 Channel slices, full reception, blocked actuator and tagged decoys
+PASS 4 One-hop peer delivery is delayed, mute blocks it, stale and future packets are excluded
+PASS 5 Only the following tick can use new links and their current is measurable
+PASS 6 Growth, expiry and competition stay bounded and conserve link counts
+PASS 7 Changing an observable priority reverses the chosen side under conflict
+PASS 8 All modes score six gates from the last valid signal and ignore distractors
+PASS 9 Interventions apply with no tick advancement and replay at exact boundaries
+PASS 10 No legacy wiring, reference weights or shared graph mutation
+10 ARBOR-2 engine test groups passed.

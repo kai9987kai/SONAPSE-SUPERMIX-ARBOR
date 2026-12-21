@@ -1,0 +1,7 @@
+PASS Fresh steps, pause, resume, speed, hidden-tab suspension and replay
+PASS Desktop and narrow redraw, cell C, signal lanes, site hit test and compact view
+PASS Unsigned seed bounds, saved previous run, 1–3 cells, all modes, presets and model settings
+PASS Live edits, review prefix, latest, both pushes and deterministic branching
+PASS All six gates, one decision per tick, rejected history edits and continuous rollover
+PASS Metric toggle, measured seed launch, exact CSV, topology, original ARBOR-1 bytes and tab transitions
+{"clockFrames":129,"decisionsIncludingBranchReplay":131,"canvas":"@napi-rs/canvas","scope":"Node UI logic with DOM doubles, no browser layout"}

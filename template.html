@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>ARBOR-2 · SONAPSE × SUPERMIX</title>
+<style>
+@@STYLE@@
+</style></head>
+<body>
+<header><div class="wrap head">
+<div class="brand"><svg width="43" height="43" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 39V24M23 33 11 24V13M23 33 35 24V13M23 24 17 18V8M23 24 29 18V8M23 17V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="currentColor"><circle cx="23" cy="39" r="3.8"/><circle cx="11" cy="13" r="2.6"/><circle cx="35" cy="13" r="2.6"/><circle cx="17" cy="8" r="2.2"/><circle cx="29" cy="8" r="2.2"/></g><circle cx="23" cy="5" r="2.5" fill="#ff916f"/></svg><div><b>ARBOR<span>–2</span></b><div class="sub">SONAPSE × SUPERMIX</div></div></div>
+<nav aria-label="Workspace"><button data-tab="studio" class="on" aria-pressed="true">Live lab</button><button data-tab="results">Results</button><button data-tab="guide">How it works</button><button data-tab="classic">ARBOR-1</button></nav>
+<button id="trace" class="ghost">Export run ↓</button>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to run the offline controller.</noscript>
+<section id="studio">
+<div class="title"><div><div class="eyebrow">Experiment 02 &nbsp; / &nbsp; Crosscurrent</div><h1>Live neural activity</h1></div>
+<div class="setup">
+<label><span>Challenge</span><select id="mode"><option value="storm">Signal storm</option><option value="relay">Basic relay</option><option value="reverse">Reversals</option><option value="blackout">Blackout</option></select></label>
+<label><span>Cells</span><select id="count"><option value="1">1 cell</option><option value="2">2 cells</option><option value="3" selected>3 cells</option></select></label>
+<label><span>Sensors</span><select id="sensors"><option value="split">Split</option><option value="full">Full</option></select></label>
+<label><span>Seed</span><input type="number" id="seed" min="0" max="4294967295" step="1" value="87"></label>
+<button id="nextSeed" title="Next course" aria-label="Next course">Next ↗</button>
+</div></div>
+<div class="transport">
+<div class="row now"><span class="pill" id="state">Ready</span><span id="tick" class="mono">Tick 0</span></div>
+<div class="row playback">
+<button id="run" class="primary">▶ Run</button>
+<button id="step">Step</button><button id="restart" aria-label="Restart this course">Restart</button>
+<select id="speed" aria-label="Live speed"><option value="1250">0.8 Hz</option><option value="620" selected>1.6 Hz</option><option value="285">3.5 Hz</option><option value="100">10 Hz</option></select>
+</div>
+<div class="scrubber"><input type="range" id="timeline" min="0" max="1" value="0" aria-label="Review completed ticks"><button id="returnLive" hidden>Latest</button></div>
+<label class="toggle"><input type="checkbox" id="loop" checked>Continuous</label>
+</div>
+<div class="duo" id="panels">
+<section class="panel network">
+<div class="panelhead"><div><span class="over">01 / CELL INTERIOR</span><h2 id="celltitle">Dendritic activity</h2></div><div id="cells" class="row tiny" aria-label="Inspect a cell"><button data-cell="0" class="on">A</button><button data-cell="1">B</button><button data-cell="2">C</button></div></div>
+<div class="canvas"><canvas id="activity" aria-label="Active neuron, 279 dendritic sites and measured activity. Use the site selector below to choose a site."></canvas></div>
+<div class="under">
+<div class="row gap"><select id="lane" aria-label="Activity channel"><option value="-1">Peak activity</option><option value="0">Signal 1</option><option value="1">Signal 2</option><option value="2">Signal 3</option><option value="3">Motor</option></select>
+<select id="node" aria-label="Select a dendritic site"></select><button id="isolate">Isolate</button></div>
+<span id="plasticStat" class="gold mono"></span></div>
+</section>
+<section class="panel world">
+<div class="panelhead"><div><span class="over">02 / LIVE ENVIRONMENT</span><h2>Causeway</h2></div><div id="gates" class="gates" aria-label="Gate outcomes"></div></div>
+<div class="canvas"><canvas id="scene" aria-label="Rover on the causeway. Every choice is made by cell A."></canvas></div>
+<div class="under"><b id="position" class="mono"></b><b id="move"></b><b id="points" class="gold mono"></b></div>
+</section>
+</div>
+<div class="feedback"><div class="row"><span class="dot"></span><strong id="eventName">Waiting</strong></div><span id="eventText">The rover will receive three signals.</span><button id="compact" aria-pressed="false">Compact view</button></div>
+<div class="ensemble" id="ensemble" aria-label="Live memory and communication by cell"></div>
+<div class="three">
+<section class="panel block"><div class="row spread"><h3 id="memoryTitle">Cell A · working memory</h3><span class="small" id="source"></span></div>
+<div id="memory"></div>
+<div class="plot"><canvas id="plot" aria-label="Three signed memory values over the latest 32 ticks"></canvas></div>
+<div class="small" id="plotRange"></div></section>
+<section class="panel block"><div class="row spread"><h3 id="somaTitle">Six somas</h3><span class="small" id="reading"></span></div><div id="soma"></div>
+<div class="row spread footline"><span id="energy"></span><span id="surprise"></span></div></section>
+<section class="panel block"><div class="row spread"><h3>Motor scores · A</h3><span class="small">RIDGE</span></div><div id="scores"></div>
+<div class="peerline"><span id="linkSummary"></span><span class="small" id="packets"></span></div>
+<p id="peerDetail"></p></section>
+</div>
+<div class="duo bottom">
+<section class="panel block"><div class="row spread"><h3>Live interventions</h3><button id="undoChanges">Clean restart</button></div>
+<p>Change the next decision while the rover is moving. Gold links mark new connections. Each experiment starts with fresh cell state.</p>
+<div class="switches">
+<button data-change="mute">Mute peers</button><button data-change="blind">Block A’s cues</button><button data-change="lesion">Damage routes</button><button data-change="cut">Cut all links</button><button data-change="plastic">Plasticity</button>
+</div>
+<div class="row inputs"><button data-change="left">← Push left</button><button data-change="right">Push right →</button><span id="editInfo" role="status"></span></div>
+<details><summary>Model controls and experiment presets</summary>
+<div class="row checks"><label class="toggle"><input id="shuffle" type="checkbox">Shuffle graph</label><label class="toggle"><input id="reset" type="checkbox">Reset each tick</label><label class="toggle"><input id="scalar" type="checkbox">Scalar packets</label></div>
+<div class="row presets"><button data-preset="solo">Solo</button><button data-preset="trio">Split trio</button><button data-preset="repair">Damage + repair</button><button data-preset="fixed">Damage + fixed</button></div><p>Presets and model controls restart the course. The sensor and challenge menus also restart it. Use Live interventions above to change a running trial.</p></details>
+</section>
+<section class="panel block"><div class="row spread"><h3>Event log</h3><span class="small" id="logcount"></span></div><ol id="log"></ol>
+<p class="dim" id="totals"></p><button id="previous" hidden>Save previous run ↓</button></section>
+</div>
+</section>
+<section id="results" hidden>
+<div class="title"><div><div class="eyebrow">Frozen readout &nbsp; / &nbsp; Matched courses</div><h1>Test results</h1></div><button id="csv">Results CSV ↓</button></div>
+<div id="headline" class="three"></div>
+<div class="panel report"><h2>Six correct turns to win</h2><p>Each setting ran on the same 48 seed IDs. All six primary choices must be right and the rover must finish. Switch to gate accuracy to see partial progress. Select a neural setting to run the first measured course.</p>
+<div class="row tiny choices"><button id="wins" class="on">Full runs</button><button id="accuracy">Gate accuracy</button></div>
+<div id="bars"></div>
+<p>Storm is the standard challenge. Relay, reversal and blackout use alternative rules. The three non-neural controls use the same visible signals and explicit steering rules. They are listed for comparison.</p></div>
+<div class="panel report"><h2>What changed the outcome?</h2><div id="paired"></div><p>Values are percentage-point changes in completion, with 95% paired bootstrap intervals from 4,096 resamples of the 48 seeds. A narrow interval here describes only the observed seeds. It does not measure uncertainty across training runs.</p><p id="takeaway"></p></div>
+</section>
+<section id="guide" hidden>
+<div class="title"><div><div class="eyebrow">Field guide &nbsp; / &nbsp; ARBOR-2</div><h1>How it works</h1></div><button id="try">Try the split trio ↗</button></div>
+<div class="duo manuals">
+<article class="panel report"><h2>Three memories, six choices</h2>
+<p>The rover drives down a causeway. Watch for three numbered signals, each pointing left or right. A crossed-out signal is a distractor. A fresh valid observation overwrites the previous value of its own channel. The rover sees the signal only at the time it arrives.</p>
+<h3>Two objectives at each gate</h3><p>The numbered gate asks for the latest direction of its priority signal. The priority match earns three points. A second channel offers one more point if the directions agree. Six priority matches and a finish count as a win. The controller has no access to future events or the answer key.</p>
+<h3>Four challenges</h3><ul><li><b>Basic relay</b> sends each signal once. The robot must remember all three while recovering from gusts.</li><li><b>Signal storm</b> adds decoys and later valid updates.</li><li><b>Reversals</b> overwrites two memories in the same tick.</li><li><b>Blackout</b> hides one channel for the whole run. Some choices must be guesses.</li></ul>
+<h3>One, two or three cells</h3><p>With full sensors, each cell sees all available signals. With split sensors, A sees 1, B sees 2 and C sees 3. An absent cell leaves its channel unobserved. Only A drives. Other cells can help through messages sent one tick earlier.</p>
+</article>
+<article class="panel report"><h2>Reading the neuron</h2>
+<p>Pick a cell to inspect. The four branches separate receptor roles. Brightness follows measured activation. Mint and coral mark positive and negative signals. Select a site to see its real neighbours and use Isolate for the local connections.</p>
+<p>Branches are a visual layout. The moving dots interpolate measured source activity along selected routes. They do not represent recorded biological spikes. The rover is drawn from the current simulation state.</p>
+<h3>What changes during a run</h3><p>Each cell runs the original 279-site graph twice per tick. Its fast, slow, context, predictive, integrator and burst somas drive three segmented axons. Three extra memory slots commit valid signal arrivals. The coloured tiles show each cell’s memory for channels 1, 2 and 3. Select a tile group to inspect its cell. A dot indicates an empty register. A learned readout scores movement.</p>
+<p>A growth rule adds up to 36 temporary links per cell from active receptors towards quieter sites. Links weaken, compete and expire. New ones can carry signals from the next tick. Damage disables original receptor outputs. Cut all links disables both the base graph and new connections.</p>
+<h3>Live or review</h3><p>Playback advances one decision at a time. Continuous mode starts a fresh seed at the finish. Drag the timeline to revisit an earlier tick. Run or intervene there to branch from that point. Only the retained prefix is exported. Continuous mode keeps the previous episode for download.</p>
+</article>
+</div>
+<article class="panel report"><h2>How to test a claim</h2><p>Start with the same seed and compare Split trio with Mute peers. Try Damage + fixed, then Damage + repair. Run Shuffle graph as a control for the wiring layout. Working around the targeted cut shows a bypass is possible. It does not establish that the growth rule is optimal or that this topology is unique.</p>
+<p>The original WAYFINDER tasks, diagnostics, exports and documentation remain in the ARBOR-1 tab. Crosscurrent is a new tester built for this experiment. It is an engineering model with synthetic receptor assignments and dynamics.</p>
+<button id="saveGraph">Save topology and notices ↓</button></article>
+</section>
+<section id="classic" hidden><div class="row spread intro"><span>Original WAYFINDER lab · all ARBOR-1 controls</span><button id="saveOld">Save ARBOR-1 ↓</button></div><iframe title="Original ARBOR-1 lab" id="old"></iframe></section>
+</main>
+<footer class="wrap"><div class="row spread"><span>ARBOR-2 · Offline CPU lab</span><span>279 sites per cell &nbsp; / &nbsp; 5,863 base records</span></div>
+<details><summary>Data credits, licences and reproducibility</summary><p>CoMuNeLab C. elegans Multiplex Connectome via SONAPSE-ONEIRIS. Adapted tables under ODbL 1.0 and DbCL 1.0. Each row is retained in file orientation for computation. This is a selected 279-node dataset. It is a subset of the animal’s nervous system.</p><pre id="notices"></pre></details>
+</footer>
+<script>
+(()=>{'use strict';
+const ARBOR_GRAPH=@@GRAPH@@, ARBOR_WEIGHTS=@@WEIGHTS@@, ARBOR_TRAINED=@@TRAINED@@;
+const EXPERIMENT=@@BENCH@@, LEGACY=@@LEGACY@@, NOTICES=@@CREDITS@@;
+@@ENGINE@@
+@@CORE@@
+@@ACTIVITY@@
+@@SCENE@@
+@@INTERFACE@@
+})();
+</script>
+</body></html>

@@ -1,0 +1,13 @@
+PASS 1  All source rows, layer IDs and node labels survive compilation in order
+PASS 2  Shuffle changes origins and preserves both degrees per site per layer
+PASS 3  Invalid routes, illegal configurations and non-finite signals fail explicitly
+PASS 4  Signed packet saturation, scalar slots and quantisation precision
+PASS 5  One-tick peer inbox excludes self, stale and future packets and distinguishes zero from silence
+PASS 6  Synchronous update is independent of the order in which cells advance
+PASS 7  A cue reaches a blind actuator at t+1 only, with no peer vote in the readout
+PASS 8  All cue masks for 1–3 cells on a synthetic sequence, plus muted peer control
+PASS 9  Graph cut leaves activated receptors but blocks all currents and sensory readout
+PASS 10  Memory, surprise and plain ablation operate independently
+PASS 11  New network isolation, full reset, exact replay and per-step reset ablation
+PASS 12  Finite, bounded states and independent compartments during 512 synthetic ticks
+12 architecture checks passed

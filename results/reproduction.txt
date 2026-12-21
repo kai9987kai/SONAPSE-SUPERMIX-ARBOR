@@ -1,0 +1,43 @@
+PASS original kit integrity
+Offline assembly 454664 bytes
+{"decisions":2395,"rows":3259,"features":10,"alpha":0.1,"coefficients":30,"seeds":[101,148]}
+PASS 1 Separate sessions have reproducible dynamics and private state
+PASS 2 Controller cannot see seed, course or answer via options or observations
+PASS 3 Channel slices, full reception, blocked actuator and tagged decoys
+PASS 4 One-hop peer delivery is delayed, mute blocks it, stale and future packets are excluded
+PASS 5 Only the following tick can use new links and their current is measurable
+PASS 6 Growth, expiry and competition stay bounded and conserve link counts
+PASS 7 Changing an observable priority reverses the chosen side under conflict
+PASS 8 All modes score six gates from the last valid signal and ignore distractors
+PASS 9 Interventions apply with no tick advancement and replay at exact boundaries
+PASS 10 No legacy wiring, reference weights or shared graph mutation
+10 ARBOR-2 engine test groups passed.
+PASS Fresh steps, pause, resume, speed, hidden-tab suspension and replay
+PASS Desktop and narrow redraw, cell C, signal lanes, site hit test and compact view
+PASS Unsigned seed bounds, saved previous run, 1–3 cells, all modes, presets and model settings
+PASS Live edits, review prefix, latest, both pushes and deterministic branching
+PASS All six gates, one decision per tick, rejected history edits and continuous rollover
+PASS Metric toggle, measured seed launch, exact CSV, topology, original ARBOR-1 bytes and tab transitions
+{"clockFrames":129,"decisionsIncludingBranchReplay":131,"canvas":"call spies","scope":"Node UI logic with DOM doubles, no browser layout"}
+PASS 20 summaries and 960 stored episodes
+full1          48/48 success, 288/288 gates, 0 timeouts
+full2          48/48 success, 288/288 gates, 0 timeouts
+full3          48/48 success, 288/288 gates, 0 timeouts
+split1         10/48 success, 206/288 gates, 0 timeouts
+split2         19/48 success, 243/288 gates, 0 timeouts
+split3         48/48 success, 288/288 gates, 0 timeouts
+mute           10/48 success, 206/288 gates, 0 timeouts
+fixed          48/48 success, 288/288 gates, 0 timeouts
+lesion         48/48 success, 288/288 gates, 0 timeouts
+lesionFixed    0/48 success, 0/288 gates, 48 timeouts
+shuffle        48/48 success, 288/288 gates, 0 timeouts
+scalar         8/48 success, 226/288 gates, 36 timeouts
+cut            0/48 success, 0/288 gates, 48 timeouts
+reset          0/48 success, 160/288 gates, 0 timeouts
+latch          48/48 success, 288/288 gates, 0 timeouts
+last           11/48 success, 203/288 gates, 0 timeouts
+reactive       0/48 success, 160/288 gates, 0 timeouts
+reverse        48/48 success, 288/288 gates, 0 timeouts
+relay          48/48 success, 288/288 gates, 0 timeouts
+blackout       0/48 success, 240/288 gates, 0 timeouts
+PASS full benchmark reproduced 65a2ab98f4cec842c880fef39d789aa6f7abbc12ce36171bf692d2ed4512013f
